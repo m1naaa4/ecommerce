@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+ 
 # FASHIONSTORE
 
 A responsive fashion storefront and separate administration area built with ASP.NET Core MVC, Razor, EF Core, Identity and SQL Server. The solution targets .NET 10.
