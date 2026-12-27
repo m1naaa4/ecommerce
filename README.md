@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FASHIONSTORE
 
 A responsive fashion storefront and separate administration area built with ASP.NET Core MVC, Razor, EF Core, Identity and SQL Server. The solution targets .NET 10.
@@ -118,3 +119,6 @@ git commit -m "Build FashionStore MVC application"
 Create a GitHub repository and add its remote URL when ready. No remote has been configured or pushed.
 
 
+=======
+# ecommerce
+>>>>>>> 6931006b36fd650e32f28a2faf41ce7e35a1d796
