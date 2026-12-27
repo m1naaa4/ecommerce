@@ -1,0 +1,22 @@
+@model CatalogModel
+@{ ViewData["Title"] = "Collection"; }
+<section class="section catalog">
+    <span class="eyebrow">FASHIONSTORE / COLLECTION</span><h1>@(Model.Sale ? "Sale edit" : "Shop the collection")</h1>
+    <form method="get" class="filter-bar">
+        <input type="hidden" name="sale" value="@Model.Sale.ToString().ToLowerInvariant()" />
+        <input name="search" value="@Model.Search" placeholder="Search products" aria-label="Search products" />
+        <select name="category" aria-label="Category"><option value="">All categories</option>
+        @foreach (var c in Model.Categories) { <option value="@c.Id" selected="@(Model.Category == c.Id)">@c.Name</option> }</select>
+        <select name="size" aria-label="Size"><option value="">All sizes</option>
+        @foreach (var s in Model.Sizes) { <option selected="@(Model.Size == s)">@s</option> }</select>
+        <select name="color" aria-label="Color"><option value="">All colors</option>
+        @foreach (var c in Model.Colors) { <option selected="@(Model.Color == c)">@c</option> }</select>
+        <select name="sort" aria-label="Sort"><option value="">Newest</option><option value="low" selected="@(Model.Sort == "low")">Price low to high</option><option value="high" selected="@(Model.Sort == "high")">Price high to low</option></select>
+        <button class="button dark">APPLY</button><a asp-action="Index">Clear</a>
+    </form>
+    @if (Model.Products.Count == 0) { <p>No pieces match your selection.</p> }
+    <div class="product-grid">@foreach (var p in Model.Products) { <partial name="_ProductCard" model="p" /> }</div>
+    <nav class="pagination-line" aria-label="Pages">@for (int i = 1; i <= Model.Pages; i++) {
+        <a class="@(i == Model.Page ? "current" : "")" asp-action="Index" asp-route-page="@i" asp-route-search="@Model.Search" asp-route-category="@Model.Category" asp-route-size="@Model.Size" asp-route-color="@Model.Color" asp-route-sort="@Model.Sort" asp-route-sale="@Model.Sale">@i</a>
+    }</nav>
+</section>

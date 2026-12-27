@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Administration | FASHIONSTORE</title>
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-app">
+<div class="admin-shell">
+<aside class="admin-sidebar">
+<a class="admin-brand" asp-area="Admin" asp-controller="Store" asp-action="Index">FASHIONSTORE</a>
+<div class="admin-label">ESPACE DE GESTION</div>
+<nav aria-label="Administration">
+@foreach (var item in new[] { ("Index","Vue générale"), ("Products","Produits"), ("Categories","Catégories"), ("Variants","Variantes et stocks"), ("Stock","Historique des stocks"), ("Promotions","Promotions"), ("Orders","Commandes"), ("Customers","Clients") })
+{
+<a class="@(ViewContext.RouteData.Values["action"]?.ToString() == item.Item1 ? "selected" : "")" asp-area="Admin" asp-controller="Store" asp-action="@item.Item1"><i class="bi @(item.Item1 switch { "Index" => "bi-grid-1x2", "Products" => "bi-bag", "Categories" => "bi-tags", "Variants" => "bi-boxes", "Stock" => "bi-clock-history", "Promotions" => "bi-percent", "Orders" => "bi-receipt", _ => "bi-people" })" aria-hidden="true"></i> @item.Item2</a>
+}
+</nav>
+<form asp-area="" asp-controller="Account" asp-action="Logout" method="post"><button class="admin-logout">Déconnexion</button></form>
+</aside>
+<div class="admin-workspace">
+<header class="admin-top"><span>Administration</span><span>@User.Identity?.Name</span></header>
+@if (TempData["Message"] is string message) { <div class="notice" role="status">@message</div> }
+<main>@RenderBody()</main>
+</div>
+</div>
+</body></html>
+

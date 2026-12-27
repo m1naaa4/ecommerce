@@ -1,0 +1,19 @@
+.admin-app{background:#f5f4f1;color:#242320}
+.admin-shell{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+.admin-sidebar{background:#242320;color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:18px}
+.admin-brand{font-weight:800;font-size:24px;letter-spacing:-1.6px}
+.admin-label{color:#bcb6aa;font-size:10px;letter-spacing:1.8px}
+.admin-sidebar nav{display:grid;gap:5px}
+.admin-sidebar nav a{padding:12px 14px;color:#e1ddd5;border-left:3px solid transparent}
+.admin-sidebar nav a:hover,.admin-sidebar nav a.selected{background:#3b3934;border-left-color:#d7c4a5;color:white}
+.admin-sidebar form{margin-top:auto}
+.admin-logout{border:1px solid #777065;background:transparent;color:white;padding:9px 14px}
+.admin-workspace{min-width:0}
+.admin-top{display:flex;justify-content:space-between;gap:10px;padding:18px 5%;background:white;border-bottom:1px solid #dedbd5}
+.admin-workspace .section{max-width:none;padding:32px 4%}
+.admin-workspace h1{font-size:clamp(30px,3vw,48px)}
+.admin-workspace .metric,.admin-workspace .panel{background:white}
+.admin-workspace .detail-grid{gap:16px;grid-template-columns:1fr 1fr}
+@media(max-width:850px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{padding:16px;gap:10px}.admin-sidebar nav{display:flex;flex-wrap:wrap}.admin-sidebar nav a{padding:6px 10px}.admin-workspace .detail-grid{grid-template-columns:1fr}.admin-sidebar form{margin-top:0}}
+.admin-delete{background:#fff4f1;border:1px solid #d6aaa2;color:#933b30;padding:7px 12px;font-size:12px;margin:6px 0}.admin-delete:hover{background:#933b30;color:white}.admin-workspace .button{border-radius:0;box-shadow:none}.admin-workspace tr:hover{background:#ece8e0}.quantity-stepper{display:flex;width:fit-content;border:1px solid #ccc}.quantity-stepper button{border:0;background:#f3f0ea;width:38px;font-size:20px}.quantity-stepper input{width:48px!important;text-align:center;border:0!important;appearance:textfield}.quantity-stepper input::-webkit-inner-spin-button{appearance:none}.company-footer p{margin:8px 0}.admin-sidebar nav a{transition:background .18s,border-color .18s}
+.admin-sidebar nav a{display:flex;align-items:center;gap:12px}.admin-sidebar nav i{font-size:17px}.metric:hover{border-color:#9c8b73;transition:border-color .2s}.chart span:hover{background:#534638}

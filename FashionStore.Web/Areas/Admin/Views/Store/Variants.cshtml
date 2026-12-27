@@ -1,0 +1,4 @@
+@model List<ProductVariant>
+<section class="section"><h1>Variants & stock</h1><a class="button dark" asp-action="Variant">ADD VARIANT</a>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Size</th><th>Color</th><th>Stock</th><th></th></tr></thead><tbody>
+@foreach (var v in Model) { <tr><td>@v.Product.Name</td><td>@v.Sku</td><td>@v.Size</td><td>@v.Color</td><td class="@(v.Stock <= 5 ? "danger" : "")">@v.Stock @(v.Stock == 0 ? "· Out of stock" : v.Stock <= 5 ? "· Low stock" : "")</td><td><a class="text-link" asp-action="Variant" asp-route-id="@v.Id">Edit</a></td></tr> }</tbody></table></div></section>

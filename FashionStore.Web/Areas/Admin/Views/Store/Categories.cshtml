@@ -1,0 +1,5 @@
+@model List<Category>
+<section class="section"><h1>Categories</h1><a class="button dark" asp-action="Category">ADD CATEGORY</a>
+<table><thead><tr><th>Name</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var c in Model) { <tr><td>@c.Name</td><td>@(c.Active ? "Active" : "Inactive")</td><td><a class="text-link" asp-action="Category" asp-route-id="@c.Id">Edit</a><form asp-action="DeleteCategory" method="post" onsubmit="return confirm('Delete or deactivate this category?')"><input type="hidden" name="id" value="@c.Id" /><button class="admin-delete">Delete</button></form></td></tr> }</tbody></table></section>
+

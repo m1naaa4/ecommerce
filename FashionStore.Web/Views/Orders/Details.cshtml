@@ -1,0 +1,10 @@
+@model Order
+<section class="narrow"><span class="eyebrow">ORDER DETAILS</span><h1>Order #@Model.Id</h1><p>Status <strong>@Model.Status</strong></p><p>Shipping to @Model.ShippingAddress</p>
+@foreach (var i in Model.Items) { <div class="panel">@i.Name · @i.Size / @i.Color × @i.Quantity <br />€@i.UnitPrice.ToString("0.00") each</div> }
+<div class="summary"><p><span>Subtotal</span><span>€@Model.Subtotal.ToString("0.00")</span></p>
+<p><span>Discount</span><span>€@Model.Discount.ToString("0.00")</span></p><p><span>Delivery</span><span>€@Model.Delivery.ToString("0.00")</span></p>
+<p class="total"><span>Total</span><span>€@Model.Total.ToString("0.00")</span></p></div>
+<h3>Payment history</h3>@foreach (var p in Model.Payments) { <p>@p.CreatedAt.ToString("u") · @(p.Success ? "Successful" : "Failed") · €@p.Amount.ToString("0.00")</p> }
+@if (Model.Status is OrderStatus.Created or OrderStatus.PendingPayment or OrderStatus.Paid) {
+<form asp-action="Cancel" method="post"><input type="hidden" name="id" value="@Model.Id" /><button class="button">CANCEL ORDER</button></form> }
+<p><a class="text-link" asp-action="Index">← All orders</a></p></section>

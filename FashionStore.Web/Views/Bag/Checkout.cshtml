@@ -1,0 +1,20 @@
+@model CheckoutModel
+<section class="section"><span class="eyebrow">FASHIONSTORE / CHECKOUT</span><h1>Review your order</h1>
+<div class="detail-grid"><div>
+<h3>Shipping address</h3>
+@if (Model.Addresses.Count == 0) { <p>Add a shipping address to your profile before checkout.</p><a class="button dark" asp-controller="Account" asp-action="Profile">MANAGE ADDRESSES</a> }
+<form asp-action="Checkout" method="get" class="inline-form"><input name="code" value="@Model.Code" placeholder="Promotion code" /><button class="button dark">APPLY CODE</button></form>
+</div><div class="panel"><h3>Order summary</h3>
+@foreach (var i in Model.Cart.Items) { <p>@i.Variant.Product.Name · @i.Variant.Size / @i.Variant.Color × @i.Quantity <strong>€@(((i.Variant.Price ?? i.Variant.Product.Price) * i.Quantity).ToString("0.00"))</strong></p> }
+<div class="summary"><p><span>Subtotal</span><span>€@Model.Quote.Initial.ToString("0.00")</span></p>
+<p><span>Discount</span><span>−€@Model.Quote.Discount.ToString("0.00")</span></p>
+<p><span>Delivery</span><span>€@Model.Quote.Delivery.ToString("0.00")</span></p>
+<p class="total"><span>Total</span><span>€@Model.Quote.Final.ToString("0.00")</span></p></div>
+@if (Model.Addresses.Count > 0) {
+<form class="stack-form" asp-action="Confirm" method="post"><input type="hidden" name="code" value="@Model.Code" />
+<label for="address">Ship to</label><select id="address" name="addressId" required>
+@foreach (var a in Model.Addresses) { <option value="@a.Id">@a.Line, @a.PostalCode @a.City, @a.Country</option> }</select>
+<p class="muted">Payment simulation only. No banking information is collected.</p>
+<button class="button dark" name="outcome" value="success">CONFIRM SUCCESSFUL PAYMENT</button>
+<button class="button" name="outcome" value="failure">SIMULATE FAILED PAYMENT</button></form>
+}</div></div><a class="text-link" asp-action="Index">← Back to bag</a></section>

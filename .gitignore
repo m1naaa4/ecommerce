@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+.cli/
+.nuget/
+*.user
+*.suo
+FashionStore.Web/wwwroot/uploads/*
+!FashionStore.Web/wwwroot/uploads/.gitkeep
+

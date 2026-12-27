@@ -1,0 +1,8 @@
+@model VariantEdit
+<section class="narrow"><h1>Product variant</h1><form class="stack-form" asp-action="Variant" method="post">
+<div asp-validation-summary="All"></div><input asp-for="Id" type="hidden" /><input asp-for="Version" type="hidden" />
+<label asp-for="ProductId"></label><select asp-for="ProductId" asp-items="@(new SelectList((IEnumerable<Product>)ViewBag.Products, "Id", "Name"))"></select>
+<label asp-for="Size"></label><input asp-for="Size" /><label asp-for="Color"></label><input asp-for="Color" />
+<label asp-for="Sku"></label><input asp-for="Sku" /><label asp-for="Stock"></label><input asp-for="Stock" />
+<label asp-for="Price">Override price (optional)</label><input asp-for="Price" />
+<button class="button dark">SAVE VARIANT</button></form></section>

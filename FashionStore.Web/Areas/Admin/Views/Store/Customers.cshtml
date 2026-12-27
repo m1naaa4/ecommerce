@@ -1,0 +1,3 @@
+@model List<ApplicationUser>
+<section class="section"><h1>Customers</h1><table><thead><tr><th>Name</th><th>Email</th><th></th></tr></thead><tbody>
+@foreach (var u in Model) { <tr><td>@u.FirstName @u.LastName</td><td>@u.Email</td><td><a class="text-link" asp-action="Customer" asp-route-id="@u.Id">View</a></td></tr> }</tbody></table></section>

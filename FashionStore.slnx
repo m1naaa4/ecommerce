@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/BusinessChecks/BusinessChecks.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/MigrationGenerator/MigrationGenerator.csproj" />
+  </Folder>
+  <Project Path="FashionStore.Business/FashionStore.Business.csproj" />
+  <Project Path="FashionStore.Core/FashionStore.Core.csproj" />
+  <Project Path="FashionStore.Data/FashionStore.Data.csproj" />
+  <Project Path="FashionStore.Web/FashionStore.Web.csproj" />
+</Solution>

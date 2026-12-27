@@ -1,0 +1,75 @@
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.EntityFrameworkCore
+@using FashionStore.Data
+@inject UserManager<ApplicationUser> Users
+@inject ApplicationDbContext Db
+@{
+    var uid = Users.GetUserId(User);
+    var bagCount = uid == null ? 0 : await Db.CartItems.Where(i => Db.Carts.Any(c => c.Id == i.CartId && c.UserId == uid)).SumAsync(i => (int?)i.Quantity) ?? 0;
+    var navCategories = await Db.Categories.AsNoTracking().Where(c => c.Active).ToDictionaryAsync(c => c.Name, c => c.Id);
+    var welcomePromo = await Db.Promotions.AsNoTracking().FirstOrDefaultAsync(p => p.Code == "STYLE15" &&
+        p.Active && p.Starts <= DateTime.UtcNow && p.Ends > DateTime.UtcNow);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewData["Title"] ?? "FashionStore") | FASHIONSTORE</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c0-5 3-7.5 7.5-7.5s7.5 2.5 7.5 7.5"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+</svg>
+@if (User.IsInRole("Admin") && ViewContext.RouteData.Values["area"]?.ToString() == "Admin")
+{
+    <header class="admin-header"><a asp-area="Admin" asp-controller="Store" asp-action="Index" class="wordmark">FASHIONSTORE</a><span>Administration</span><a asp-area="" asp-controller="Home" asp-action="Index">Visit storefront <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></header>
+    <nav class="admin-nav">
+        @foreach (var item in new[] { ("Index","Overview"), ("Products","Products"), ("Categories","Categories"), ("Variants","Variants & stock"), ("Stock","Stock history"), ("Promotions","Promotions"), ("Orders","Orders"), ("Customers","Customers") })
+        { <a asp-area="Admin" asp-controller="Store" asp-action="@item.Item1">@item.Item2</a> }
+    </nav>
+}
+else
+{
+    <div class="announcement">THE NEW SEASON EDIT <span> / </span> Discover the collection</div>
+    <header class="store-header">
+        <div class="header-main">
+            <a class="wordmark" asp-area="" asp-controller="Home" asp-action="Index">FASHIONSTORE</a>
+            <form class="search-form" asp-area="" asp-controller="Catalog" asp-action="Index" method="get">
+                <button type="submit" class="search-submit" aria-label="Search"><svg class="icon"><use href="#search"/></svg></button><input name="search" placeholder="Search the collection" aria-label="Search products" />
+            </form>
+            <div class="header-actions">
+                <a asp-area="" asp-controller="Account" asp-action="@(User.Identity?.IsAuthenticated == true ? "Profile" : "Login")" asp-route-choose="true" aria-label="Account"><svg class="icon"><use href="#person"/></svg></a>
+                @if (!User.IsInRole("Admin")) { <a asp-area="" asp-controller="Bag" asp-action="Index" aria-label="Shopping bag"><svg class="icon"><use href="#bag"/></svg><span class="bag-count">@bagCount</span></a> }
+                <button type="button" class="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
+            </div>
+        </div>
+        <nav class="main-nav" id="main-nav">
+            <a asp-area="" asp-controller="Catalog" asp-action="Index">NEW IN</a>
+            @if (welcomePromo != null) { <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="collection-promo">NEW COLLECTION −@welcomePromo.Amount.ToString("0")%</a> }
+            @foreach (var cat in new[] { "Clothing", "Shoes", "Accessories" })
+            { if (navCategories.TryGetValue(cat, out var categoryId)) { <a asp-area="" asp-controller="Catalog" asp-action="Index" asp-route-category="@categoryId">@cat.ToUpperInvariant()</a> } }
+            <a class="sale-link" asp-area="" asp-controller="Catalog" asp-action="Index" asp-route-sale="true">SALE</a>
+        </nav>
+    </header>
+}
+@if (TempData["Message"] is string message) { <div class="notice" role="status">@message</div> }
+<main>@RenderBody()</main>
+<footer class="store-footer company-footer">
+    <div><strong>FASHIONSTORE</strong><p>Contemporary fashion boutique</p></div>
+    <div><strong>Contact</strong><p><a href="mailto:contact@fashionstore.example">contact@fashionstore.example</a></p></div>
+    <div><strong>Business hours</strong><p>Monday–Friday · 09:00–18:00</p></div>
+    <small>© @DateTime.UtcNow.Year FASHIONSTORE</small>
+</footer>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body></html>
+
+
+

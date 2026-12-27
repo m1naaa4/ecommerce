@@ -1,0 +1,20 @@
+@model Cart
+<section class="section"><span class="eyebrow">FASHIONSTORE / BAG</span><h1>Your shopping bag</h1>
+@if (Model.Items.Count == 0) { <p>Your bag is empty.</p> }
+else {
+decimal total = 0;
+<div class="table-wrap"><table><thead><tr><th>Piece</th><th>Size / color</th><th>Unit price</th><th>Quantity</th><th>Subtotal</th></tr></thead><tbody>
+@foreach (var i in Model.Items) {
+    var price = i.Variant.Price ?? i.Variant.Product.Price; total += price * i.Quantity;
+    <tr><td><div class="form-row"><img class="mini-photo" src="@(i.Variant.Product.Images.FirstOrDefault()?.Url ?? "/images/fallback.svg")" alt="" />
+    <a asp-controller="Catalog" asp-action="Details" asp-route-id="@i.Variant.ProductId">@i.Variant.Product.Name</a></div></td>
+    <td>@i.Variant.Size / @i.Variant.Color</td><td>€@price.ToString("0.00")</td>
+    <td><form class="form-row" asp-action="Update" method="post"><input type="hidden" name="itemId" value="@i.Id" />
+    <input type="number" name="quantity" min="1" max="99" value="@i.Quantity" aria-label="Quantity" /><button class="small-link">Update</button></form>
+    <form asp-action="Update" method="post"><input type="hidden" name="itemId" value="@i.Id" /><input type="hidden" name="quantity" value="0" /><button class="small-link">Remove</button></form></td>
+    <td>€@((price * i.Quantity).ToString("0.00"))</td></tr>
+}
+</tbody></table></div><div class="summary panel"><p class="total"><span>Subtotal</span><span>€@total.ToString("0.00")</span></p>
+<a class="button dark" asp-action="Checkout">PROCEED TO CHECKOUT ↗</a></div>
+}
+<a class="text-link" asp-controller="Catalog" asp-action="Index">← Continue shopping</a></section>

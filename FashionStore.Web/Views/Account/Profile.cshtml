@@ -1,0 +1,29 @@
+@model ProfileModel
+@using FashionStore.Web.Services
+<section class="narrow"><span class="eyebrow">MY ACCOUNT</span><h1>Profile</h1>
+<p><a class="button dark" asp-controller="Orders" asp-action="Index">ORDER HISTORY ↗</a></p>
+<form class="stack-form" asp-action="Profile" method="post"><div asp-validation-summary="All"></div>
+<label asp-for="FirstName">First name</label><input asp-for="FirstName" /><label asp-for="LastName">Last name</label><input asp-for="LastName" />
+<button class="button dark">SAVE PROFILE</button></form>
+<div class="panel"><h3>Shipping addresses</h3>
+@foreach (Address a in (IEnumerable<Address>)ViewBag.Addresses) {
+<form class="stack-form panel" asp-action="Address" method="post">
+<input name="Id" type="hidden" value="@a.Id" />
+<label>Street</label><input name="Line" value="@a.Line" required maxlength="150" />
+<label>City</label><input name="City" value="@a.City" required maxlength="80" />
+<label>Postal code</label><input name="PostalCode" value="@a.PostalCode" required maxlength="20" />
+<label>Country</label><select name="Country" required><option value="">Select a country</option>
+@foreach (var country in Countries.All) { <option selected="@(country == a.Country)">@country</option> }</select>
+<button class="button dark">UPDATE ADDRESS</button></form>
+<form asp-action="DeleteAddress" method="post"><input type="hidden" name="id" value="@a.Id" /><button class="small-link danger">Remove address</button></form>
+}
+<form class="stack-form" asp-action="Address" method="post">
+<label>Street</label><input name="Line" required maxlength="150" /><label>City</label><input name="City" required maxlength="80" />
+<label>Postal code</label><input name="PostalCode" required maxlength="20" /><label>Country</label>
+<select name="Country" required><option value="">Select a country</option>@foreach (var country in Countries.All) { <option>@country</option> }</select>
+<button class="button dark">ADD ADDRESS</button></form></div>
+<div class="panel"><h3>Account settings</h3><form class="stack-form" asp-action="Password" method="post">
+<label>Current password</label><input name="current" type="password" autocomplete="current-password" required />
+<label>New password</label><input name="next" type="password" autocomplete="new-password" required />
+<button class="button dark">CHANGE PASSWORD</button></form></div>
+<form asp-action="Logout" method="post"><button class="button dark">SIGN OUT</button></form></section>

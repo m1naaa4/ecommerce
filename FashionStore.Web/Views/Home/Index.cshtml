@@ -1,0 +1,38 @@
+@model HomeModel
+@{ ViewData["Title"] = "The New Season Edit"; }
+<section class="hero">
+    <img class="hero-image" src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=90" alt="Camel coat editorial" onerror="this.onerror=null;this.src='/images/fallback.svg'" />
+    <div class="hero-content"><span class="eyebrow">THE COLLECTION / 01</span><h1>The new<br />season edit.</h1>
+    <a class="button dark" asp-controller="Catalog" asp-action="Index">SHOP NOW <span>↗</span></a></div>
+    <span class="hero-caption">FASHIONSTORE — EDITORIAL</span>
+</section>
+@if (ViewBag.WelcomePromo is Promotion promo) {
+<section class="promo-ribbon" id="collection-promo"><div><span class="eyebrow">NEW COLLECTION</span><strong>−@promo.Amount.ToString("0")% with code @promo.Code</strong></div>
+<button type="button" class="button dark" data-copy-code="@promo.Code">COPY CODE</button><span class="copy-feedback" aria-live="polite"></span></section>
+}
+<section class="section">
+    <div class="section-heading"><div><span class="eyebrow">JUST LANDED</span><h2>New arrivals</h2></div><a class="text-link" asp-controller="Catalog" asp-action="Index">View all ↗</a></div>
+    <div class="product-grid">@foreach (var p in Model.New) { <partial name="_ProductCard" model="p" /> }</div>
+</section>
+<section class="editorial-strip">
+    <div><span class="eyebrow">THE STYLE NOTES</span><h2>Everyday, elevated.</h2><p>Clean lines and considered textures for a wardrobe in motion.</p>
+    <a class="button dark" asp-controller="Catalog" asp-action="Index">EXPLORE THE EDIT ↗</a></div>
+</section>
+<section class="section">
+    <div class="section-heading"><div><span class="eyebrow">CUSTOMER FAVORITES</span><h2>Best sellers</h2></div><a class="text-link" asp-controller="Catalog" asp-action="Index">Shop collection ↗</a></div>
+    <div class="product-grid">@foreach (var p in Model.Best) { <partial name="_ProductCard" model="p" /> }</div>
+</section>
+<section class="section categories-section">
+    <div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2>Shop by category</h2></div></div>
+    <div class="category-grid">
+    @foreach (var c in Model.Categories) {
+        var pic = c.Name switch { "Clothing" => "1596755094514-f87e34085b2c", "Shoes" => "1542280756-74b2f55e73ab", "Accessories" => "1594633313593-bab3825d0caf", _ => "" };
+        <a class="category-card" asp-controller="Catalog" asp-action="Index" asp-route-category="@c.Id">
+            <img src="@(pic == "" ? "/images/fallback.svg" : $"https://images.unsplash.com/photo-{pic}?auto=format&fit=crop&w=800&q=85")" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/fallback.svg'" />
+            <span>@c.Name <b>↗</b></span>
+        </a>
+    }
+    </div>
+</section>
+<section class="newsletter" id="newsletter"><div><span class="eyebrow">THE FASHIONSTORE LETTER</span><h2>Stay in the know.</h2><p>New collections and style notes, straight to your inbox.</p></div>
+<form asp-controller="Home" asp-action="Subscribe" method="post"><input type="email" name="email" required placeholder="Your email address" aria-label="Email address" /><button class="button dark">SUBSCRIBE ↗</button></form></section>

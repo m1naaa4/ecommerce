@@ -1,0 +1,5 @@
+@model ApplicationUser
+<section class="narrow"><h1>@Model.FirstName @Model.LastName</h1><p>@Model.Email</p><h3>Addresses</h3>
+@foreach (var a in Model.Addresses) { <p>@a.Line, @a.City, @a.PostalCode, @a.Country</p> }
+<h3>Orders</h3>@foreach (Order o in (IEnumerable<Order>)ViewBag.Orders) { <p><a class="text-link" asp-action="Order" asp-route-id="@o.Id">#@o.Id</a> · @o.Status · €@o.Total.ToString("0.00")</p> }</section>
+<form asp-action="DeleteCustomer" method="post" onsubmit="return confirm('Permanently delete this account and its orders?')"><input type="hidden" name="id" value="@Model.Id" /><button class="admin-delete">Delete customer account</button></form>

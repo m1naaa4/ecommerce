@@ -1,0 +1,33 @@
+@model Product
+@{ ViewData["Title"] = Model.Name; }
+<section class="section">
+<a class="text-link" asp-action="Index">← Back to collection</a>
+<div class="detail-grid">
+    <div class="gallery">
+    @foreach (var image in Model.Images) { <img src="@image.Url" alt="@Model.Name" onerror="this.onerror=null;this.src='/images/fallback.svg'" /> }
+    @if (Model.Images.Count == 0) { <img src="/images/fallback.svg" alt="" /> }
+    </div>
+    <div class="detail-info"><span class="eyebrow">@Model.Category.Name</span><h1>@Model.Name</h1><p class="price">€@((Model.DisplayPrice ?? Model.Price).ToString("0.00"))</p>
+    <p>@Model.Description</p>
+    <form asp-controller="Bag" asp-action="Add" method="post" id="variant-form">
+        <label for="color">Color</label><select id="color" required>@foreach (var c in Model.Variants.Select(v => v.Color).Distinct()) { <option>@c</option> }</select>
+        <label for="variant">Size</label>
+        <select id="variant" name="variantId" required>
+        @foreach (var v in Model.Variants) { <option value="@v.Id" data-color="@v.Color" data-stock="@v.Stock" data-price="@((v.DisplayPrice ?? v.Price ?? Model.Price).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))" disabled="@(v.Stock == 0)">@v.Size · @v.Color @(v.Stock == 0 ? "— Sold out" : "")</option> }
+        </select>
+        <small id="stock-status" aria-live="polite"></small>
+        <label for="quantity">Quantity</label>
+        <div class="quantity-stepper"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input id="quantity" type="number" name="quantity" min="1" max="99" value="1" required /><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div>
+        @if (User.IsInRole("Admin")) {
+            <a class="button dark" asp-area="Admin" asp-controller="Store" asp-action="Product" asp-route-id="@Model.Id">MANAGE PRODUCT</a>
+        } else if (User.Identity?.IsAuthenticated == true) {
+            <button class="button dark" type="submit" disabled="@(Model.Variants.All(v => v.Stock == 0))">BUY</button>
+        } else {
+            <a class="button dark" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", "Catalog", new { id = Model.Id })">BUY</a>
+        }
+    </form>
+    </div>
+</div>
+</section>
+<section class="section"><div class="section-heading"><h2>More to explore</h2></div>
+<div class="product-grid">@foreach (Product p in (IEnumerable<Product>)ViewBag.Related) { <partial name="_ProductCard" model="p" /> }</div></section>

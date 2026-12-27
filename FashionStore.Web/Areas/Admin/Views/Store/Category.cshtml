@@ -1,0 +1,4 @@
+@model CategoryEdit
+<section class="narrow"><h1>Category</h1><form class="stack-form" asp-action="Category" method="post">
+<div asp-validation-summary="All"></div><input asp-for="Id" type="hidden" /><label asp-for="Name"></label><input asp-for="Name" />
+<label class="check-line"><input asp-for="Active" /> Active</label><button class="button dark">SAVE CATEGORY</button></form></section>

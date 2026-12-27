@@ -1,0 +1,6 @@
+@model List<Product>
+<section class="section"><h1>Products</h1><a class="button dark" asp-action="Product">ADD PRODUCT</a>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var p in Model) { <tr><td>@p.Name</td><td>@p.Category.Name</td><td>€@p.Price.ToString("0.00")</td><td>@(p.Active ? "Active" : "Inactive")</td><td><a class="text-link" asp-action="Product" asp-route-id="@p.Id">Edit</a><form asp-action="DeleteProduct" method="post" onsubmit="return confirm('Delete or deactivate this product?')"><input type="hidden" name="id" value="@p.Id" /><button class="admin-delete">Delete</button></form></td></tr> }
+</tbody></table></div></section>
+

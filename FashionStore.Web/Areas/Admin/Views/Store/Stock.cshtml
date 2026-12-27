@@ -1,0 +1,4 @@
+@model List<StockMovement>
+<section class="section"><h1>Stock movement history</h1><a class="text-link" asp-action="Variants">Manage stock ↗</a>
+<table><thead><tr><th>Date</th><th>Variant ID</th><th>Change</th><th>Reason</th></tr></thead><tbody>
+@foreach (var m in Model) { <tr><td>@m.CreatedAt.ToString("u")</td><td>@m.VariantId</td><td>@m.Delta</td><td>@m.Reason</td></tr> }</tbody></table></section>

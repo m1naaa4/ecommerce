@@ -1,0 +1,12 @@
+@model DashboardModel
+<section class="section"><span class="eyebrow">ADMINISTRATION</span><h1>Store overview</h1>
+<div class="metrics">
+@foreach (var m in new[] { ("Products", Model.Products.ToString()), ("Customers", Model.Customers.ToString()), ("Orders", Model.Orders.ToString()), ("Revenue", "€" + Model.Revenue.ToString("0.00")), ("Pending orders", Model.Pending.ToString()), ("Out of stock", Model.OutOfStock.ToString()) }) {
+<div class="metric"><span class="muted">@m.Item1</span><strong>@m.Item2</strong></div> }</div>
+<div class="detail-grid"><div class="panel"><h3>Sales · last 7 days</h3>
+<div class="chart" role="img" aria-label="Daily sales in euros">
+@foreach (var amount in Model.Sales) { <span title="€@amount.ToString("0.00")" style="height:@(Math.Max(1, amount / Math.Max(1, Model.Sales.Max()) * 100).ToString("0", System.Globalization.CultureInfo.InvariantCulture))%"></span> }</div>
+<div class="form-row muted">@foreach (var i in Enumerable.Range(0,7)) { <small>@DateTime.UtcNow.Date.AddDays(i-6).ToString("ddd")</small> }</div></div>
+<div class="panel"><h3>Best-selling products</h3>@foreach (var b in Model.Best) { <p>@b.Name · @b.Quantity sold</p> }@if (Model.Best.Count == 0) { <p>No paid sales yet.</p> }</div></div>
+<h3>Recent orders</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Status</th><th>Total</th></tr></thead><tbody>
+@foreach (var o in Model.Recent) { <tr><td><a class="text-link" asp-action="Order" asp-route-id="@o.Id">#@o.Id</a></td><td>@o.Status</td><td>€@o.Total.ToString("0.00")</td></tr> }</tbody></table></div></section>

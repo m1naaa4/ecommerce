@@ -1,0 +1,15 @@
+@model Product
+@{
+    var image = Model.Images.FirstOrDefault()?.Url;
+    var colors = Model.Variants.Select(v => v.Color).Distinct().ToList();
+}
+<article class="product-card">
+    <a class="product-photo" asp-area="" asp-controller="Catalog" asp-action="Details" asp-route-id="@Model.Id">
+        <img src="@(image ?? "/images/fallback.svg")" alt="@Model.Name" loading="lazy" onerror="this.onerror=null;this.src='/images/fallback.svg'" />
+        <span class="card-action">View piece ↗</span>
+    </a>
+    <div class="card-meta"><a asp-area="" asp-controller="Catalog" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a><span>
+    @if (Model.DisplayPrice is decimal salePrice) { <s class="muted">€@Model.Price.ToString("0.00")</s> <b class="sale-link">€@salePrice.ToString("0.00")</b> }
+    else { <text>€@Model.Price.ToString("0.00")</text> }</span></div>
+    <p class="color-label">@string.Join(" / ", colors)</p>
+</article>

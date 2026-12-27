@@ -1,0 +1,11 @@
+@model ProductEdit
+<section class="narrow"><h1>Product</h1><form class="stack-form" asp-action="Product" method="post" enctype="multipart/form-data">
+<div asp-validation-summary="All"></div><input asp-for="Id" type="hidden" />
+<label asp-for="Name"></label><input asp-for="Name" />
+<label asp-for="Description"></label><textarea asp-for="Description" rows="5"></textarea>
+<label asp-for="Price"></label><input asp-for="Price" />
+<label asp-for="CategoryId"></label><select asp-for="CategoryId" asp-items="@(new SelectList((IEnumerable<Category>)ViewBag.Categories, "Id", "Name"))"></select>
+<label class="check-line"><input asp-for="Active" /> Active</label><label class="check-line"><input asp-for="BestSeller" /> Best seller</label>
+<label asp-for="Image">Add image</label><input asp-for="Image" type="file" accept="image/jpeg,image/png,image/webp" />
+@foreach (ProductImage image in (IEnumerable<ProductImage>)ViewBag.Images) { <img class="mini-photo" src="@image.Url" alt="Product image" /> }
+<button class="button dark">SAVE PRODUCT</button></form><a class="text-link" asp-action="Products">← Products</a></section>

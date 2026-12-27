@@ -1,0 +1,11 @@
+@model Order
+<section class="narrow"><h1>Order #@Model.Id</h1><p>@Model.Status · @Model.ShippingAddress</p>
+@foreach (var i in Model.Items) { <div class="panel">@i.Name · @i.Size / @i.Color × @i.Quantity</div> }
+<p>Total €@Model.Total.ToString("0.00")</p><h3>Payments</h3>
+@foreach (var p in Model.Payments) { <p>@(p.Success ? "Successful" : "Failed") · €@p.Amount.ToString("0.00")</p> }
+<form class="stack-form" asp-action="Status" method="post"><input name="id" type="hidden" value="@Model.Id" />
+<label>Change status</label><select name="status">
+@if (Model.Status == OrderStatus.Paid) { <option value="Shipped">Shipped</option><option value="Cancelled">Cancelled</option> }
+@if (Model.Status == OrderStatus.Shipped) { <option value="Delivered">Delivered</option> }
+@if (Model.Status is OrderStatus.Created or OrderStatus.PendingPayment) { <option value="Cancelled">Cancelled</option> }
+</select><button class="button dark" disabled="@(Model.Status is OrderStatus.Delivered or OrderStatus.Cancelled)">UPDATE STATUS</button></form></section>

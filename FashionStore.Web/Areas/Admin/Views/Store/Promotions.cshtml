@@ -1,0 +1,4 @@
+@model List<Promotion>
+<section class="section"><h1>Promotions</h1><a class="button dark" asp-action="Promotion">ADD PROMOTION</a>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Amount</th><th>Period</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var p in Model) { <tr><td>@p.Name</td><td>@p.Kind</td><td>@p.Amount</td><td>@p.Starts.ToString("yyyy-MM-dd") – @p.Ends.ToString("yyyy-MM-dd")</td><td>@(p.Active && p.Starts <= DateTime.UtcNow && p.Ends > DateTime.UtcNow ? "Live" : "Inactive / scheduled")</td><td><a class="text-link" asp-action="Promotion" asp-route-id="@p.Id">Edit</a></td></tr> }</tbody></table></div></section>
